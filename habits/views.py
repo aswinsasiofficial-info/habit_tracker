@@ -241,6 +241,7 @@ def progress_view(request):
     total_completed = sum(item['completed'] for item in progress_data)
     total_possible = sum(item['total'] for item in progress_data)
     overall_percentage = (total_completed / total_possible * 100) if total_possible > 0 else 0
+    completed_today = progress_data[-1]['completed'] if progress_data else 0
     
     # Weekly statistics
     weekly_stats = {}
@@ -253,9 +254,10 @@ def progress_view(request):
     
     context = {
         'habits': habits,
-        'progress_data': json.dumps(progress_data, default=str),
+        'progress_data': progress_data,
         'daily_completion': json.dumps(daily_completion),
         'overall_percentage': overall_percentage,
+        'completed_today': completed_today,
         'weekly_stats': json.dumps(weekly_stats),
         'start_date': start_date,
         'end_date': end_date,

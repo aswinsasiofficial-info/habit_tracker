@@ -61,7 +61,7 @@
             <div class="card p-4 border-0 text-center">
                 <h4 class="text-secondary small mb-3">COMPLETED TODAY</h4>
                 <div class="display-4 text-primary">
-                    {% for item in progress_data %}{% if forloop.last %}{{ item.completed }}{% endif %}{% endfor %}
+                    {{ completed_today }}
                 </div>
             </div>
         </div>
@@ -156,13 +156,14 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 label: 'COMPLETION RATE',
                 data: [{% for item in progress_data %}{{ item.completed }},{% endfor %}],
-                borderColor: '#ff007f',
-                backgroundColor: 'rgba(255, 0, 127, 0.1)',
+                borderColor: '#ffffff',
+                backgroundColor: 'rgba(255, 255, 255, 0.1)',
                 borderWidth: 3,
                 fill: true,
                 tension: 0.4,
-                pointBackgroundColor: '#ff007f',
-                pointRadius: 4
+                pointBackgroundColor: 'var(--accent-pink)',
+                pointRadius: 4,
+                pointHoverRadius: 6
             }]
         },
         options: {
@@ -180,9 +181,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         color: 'rgba(255, 255, 255, 0.05)'
                     },
                     ticks: {
-                        color: '#666',
+                        color: 'var(--text-secondary)',
                         font: {
-                            family: 'Bebas Neue'
+                            family: 'var(--body-font)',
+                            size: 12
                         }
                     }
                 },
@@ -191,9 +193,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         display: false
                     },
                     ticks: {
-                        color: '#666',
+                        color: 'var(--text-secondary)',
                         font: {
-                            family: 'Bebas Neue'
+                            family: 'var(--body-font)',
+                            size: 12
                         }
                     }
                 }

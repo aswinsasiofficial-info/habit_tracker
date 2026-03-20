@@ -10,7 +10,9 @@
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
@@ -77,25 +79,23 @@
     <!-- Hero Section for Dashboard -->
     {% if user.is_authenticated and request.resolver_match.url_name == 'dashboard' %}
     <div class="hero-section">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-title">MASTER YOUR HABITS</h1>
-                <p class="hero-subtitle">Redefine your consistency. Track your progress. Achieve legendary status.</p>
-                
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">{{ total_habits|default:0 }}</span>
-                        <span class="stat-label">ACTIVE HABITS</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">{{ completion_percentage|default:0|floatformat:0 }}%</span>
-                        <span class="stat-label">TODAY'S PROGRESS</span>
-                    </div>
+        <div class="hero-content">
+            <h1 class="hero-title">MASTER YOUR HABITS</h1>
+            <p class="hero-subtitle">Redefine your consistency. Track your progress. Achieve legendary status.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">{{ total_habits|default:0 }}</span>
+                    <span class="stat-label">ACTIVE HABITS</span>
                 </div>
-                
-                <div class="mt-5">
-                    <a href="{% url 'habit_create' %}" class="btn btn-primary btn-lg">START NEW HABIT</a>
+                <div class="stat-item">
+                    <span class="stat-number">{{ completion_percentage|default:0|floatformat:0 }}%</span>
+                    <span class="stat-label">TODAY'S PROGRESS</span>
                 </div>
+            </div>
+            
+            <div class="mt-5">
+                <a href="{% url 'habit_create' %}" class="btn btn-primary btn-lg">START NEW HABIT</a>
             </div>
         </div>
     </div>
@@ -109,24 +109,24 @@
     <!-- Footer -->
     <footer class="rockstar-footer">
         <div class="container">
-            <div class="row">
-                <div class="col-md-6">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
                     <div class="footer-brand">
-                        <i class="bi bi-lightning-charge-fill me-2"></i>
+                        <i class="bi bi-lightning-charge-fill me-3" style="color: var(--accent-pink); font-size: 2rem;"></i>
                         <span>HABIT TRACKER</span>
                     </div>
-                    <p class="footer-text">Build the discipline to achieve your goals</p>
+                    <p class="footer-text">BUILD THE DISCIPLINE TO ACHIEVE YOUR GOALS. TRACK YOUR MISSIONS, MONITOR YOUR PROGRESS, AND BECOME LEGENDARY.</p>
                 </div>
                 <div class="col-md-6">
                     <div class="footer-links">
-                        <a href="{% url 'dashboard' %}" class="footer-link">Dashboard</a>
-                        <a href="{% url 'habit_list' %}" class="footer-link">Habits</a>
-                        <a href="{% url 'progress' %}" class="footer-link">Progress</a>
+                        <a href="{% url 'dashboard' %}" class="footer-link">DASHBOARD</a>
+                        <a href="{% url 'habit_list' %}" class="footer-link">HABITS</a>
+                        <a href="{% url 'progress' %}" class="footer-link">PROGRESS</a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 HABIT TRACKER. BUILT WITH DISCIPLINE.</p>
+                <p class="mb-0">&copy; 2024 HABIT TRACKER. BUILT WITH DISCIPLINE.</p>
             </div>
         </div>
     </footer>
