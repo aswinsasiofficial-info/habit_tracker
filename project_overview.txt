@@ -1,0 +1,58 @@
+# Habit Tracker Project Overview
+
+## 1. Introduction
+
+This document provides a detailed overview of the Habit Tracker project, a web application designed to help users build and maintain positive habits. The application is built with Django and features a modern, responsive user interface inspired by the Rockstar Games GTA VI website.
+
+## 2. Features
+
+- **User Authentication**: Users can create an account, log in, and log out. The application includes forms for registration and login, with appropriate validation and error handling.
+- **Habit Management**: Authenticated users can create, view, update, and delete their habits. Each habit has a title, description, frequency (daily or weekly), start date, and optional end date.
+- **Dashboard**: The main dashboard provides an overview of the user's habits for the current day, including their completion status. It also displays key statistics, such as the total number of active habits and the daily completion percentage.
+- **Progress Tracking**: The progress page offers a detailed analysis of the user's performance over time. It includes an interactive chart that visualizes the daily completion trend, as well as statistics for the total number of habits, completed habits for the day, active weeks, and an average score.
+- **Calendar View**: The calendar view provides a monthly overview of habit completion. Users can filter by a specific habit to see its completion history.
+- **Responsive Design**: The user interface is fully responsive and adapts to different screen sizes, with a mobile-friendly navigation menu.
+
+## 3. Project Structure
+
+The project is organized into two main Django apps:
+
+- `habit_tracker`: The main project app, which contains the project-level settings, URL configuration, and WSGI/ASGI files.
+- `habits`: The core application app, which handles all the logic related to habits, user authentication, and progress tracking.
+
+The project follows a standard Django structure, with templates, static files, and media files organized in their respective directories.
+
+## 4. Technical Details
+
+### 4.1. Technologies Used
+
+- **Backend**: Django, Python
+- **Frontend**: HTML, CSS, JavaScript, Bootstrap, Chart.js
+- **Database**: SQLite (default)
+
+### 4.2. Database Schema
+
+The `habits` app contains two main models:
+
+- `Habit`: Represents a habit created by a user. It includes fields for the habit's title, description, frequency, start date, end date, and a foreign key to the `User` model.
+- `HabitLog`: Records the completion status of a habit on a specific date. It includes fields for the habit, the date, and a boolean `completed` flag.
+
+### 4.3. URL Routing
+
+The project's URL routing is defined in `habit_tracker/urls.py` and `habits/urls.py`. The main routes include:
+
+- `/`: The main dashboard.
+- `/register/`: User registration.
+- `/login/`: User login.
+- `/logout/`: User logout.
+- `/habits/`: A list of all habits.
+- `/habits/create/`: Create a new habit.
+- `/habits/<int:pk>/edit/`: Edit an existing habit.
+- `/habits/<int:pk>/delete/`: Delete a habit.
+- `/habits/<int:habit_id>/toggle/`: Toggle the completion status of a habit.
+- `/calendar/`: The calendar view.
+- `/progress/`: The progress tracking page.
+
+## 5. Conclusion
+
+This Habit Tracker project is a robust and feature-rich application that provides a modern and engaging user experience. Its modular architecture and clean codebase make it easy to maintain and extend. The recent redesign, inspired by the Rockstar Games GTA VI website, has significantly improved its visual appeal and user engagement.
