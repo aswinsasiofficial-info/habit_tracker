@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}EDIT MISSION{% else %}NEW MISSION{% endif %} - HABIT TRACKER{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-5 py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card p-4 border-0">
+                <div class="card-body p-4">
+                    <div class="text-center mb-5">
+                        <i class="bi bi-{% if form.instance.pk %}pencil-square{% else %}plus-square-fill{% endif %}" style="font-size: 3rem; color: var(--accent-pink);"></i>
+                        <h2 class="mt-4 mb-2">{% if form.instance.pk %}EDIT MISSION{% else %}NEW MISSION{% endif %}</h2>
+                        <p class="text-secondary">DEFINE YOUR OBJECTIVES AND PARAMETERS</p>
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {% for field in form %}
+                        <div class="mb-4">
+                            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label|upper }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                            <div class="form-text text-secondary small">{{ field.help_text }}</div>
+                            {% endif %}
+                            {% for error in field.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                        
+                        <div class="d-flex justify-content-between mt-5 pt-4 border-top border-secondary">
+                            <a href="{% url 'habit_list' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>ABORT
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-2"></i>
+                                {% if form.instance.pk %}UPDATE MISSION{% else %}CONFIRM MISSION{% endif %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Apply bootstrap classes to all inputs
+    const inputs = document.querySelectorAll('input, select, textarea');
+    inputs.forEach(input => {
+        if (input.type !== 'checkbox') {
+            input.classList.add('form-control');
+        } else {
+            input.classList.add('form-check-input');
+            input.parentElement.classList.add('custom-checkbox');
+        }
+    });
+
+    // Date logic
+    const startDateField = document.getElementById('id_start_date');
+    const endDateField = document.getElementById('id_end_date');
+    const today = new Date().toISOString().split('T')[0];
+    
+    if (startDateField) {
+        startDateField.min = today;
+    }
+    
+    if (endDateField) {
+        endDateField.min = today;
+    }
+    
+    startDateField?.addEventListener('change', function() {
+        if (endDateField) {
+            endDateField.min = this.value;
+            if (endDateField.value && endDateField.value < this.value) {
+                endDateField.value = this.value;
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

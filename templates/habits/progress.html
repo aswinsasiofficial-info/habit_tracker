@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}PROGRESS - HABIT TRACKER{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-5">
+    <div class="d-flex justify-content-between align-items-end mb-5 border-bottom border-secondary pb-3">
+        <div>
+            <h2 class="mb-0">PERFORMANCE ANALYTICS</h2>
+            <p class="text-secondary mb-0">TRACK YOUR OPERATIONAL EFFICIENCY</p>
+        </div>
+        <div class="btn-group">
+            <button type="button" class="btn btn-outline-primary active">30 DAYS</button>
+            <button type="button" class="btn btn-outline-secondary">7 DAYS</button>
+            <button type="button" class="btn btn-outline-secondary">90 DAYS</button>
+        </div>
+    </div>
+    
+    <!-- Overall Progress Section -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-12">
+            <div class="card p-4 border-0">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 border-end border-secondary">
+                            <h4 class="mb-4 text-secondary">OVERALL MISSION SUCCESS</h4>
+                            <div class="mb-4">
+                                <h1 class="display-1 text-primary fw-bold">{{ overall_percentage|floatformat:1 }}%</h1>
+                            </div>
+                            <div class="progress mb-4" style="height: 8px;">
+                                <div class="progress-bar" role="progressbar" 
+                                     style="width: {{ overall_percentage }}%"
+                                     aria-valuenow="{{ overall_percentage }}" 
+                                     aria-valuemin="0" aria-valuemax="100">
+                                </div>
+                            </div>
+                            <p class="text-secondary small mb-0">
+                                ANALYSIS PERIOD: {{ start_date|date:"M d"|upper }} - {{ end_date|date:"M d, Y"|upper }}
+                            </p>
+                        </div>
+                        <div class="col-md-6 px-lg-5">
+                            <div class="chart-container">
+                                <canvas id="dailyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistics Grid -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card p-4 border-0 text-center">
+                <h4 class="text-secondary small mb-3">TOTAL MISSIONS</h4>
+                <div class="display-4 text-white">{{ habits|length }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-4 border-0 text-center">
+                <h4 class="text-secondary small mb-3">COMPLETED TODAY</h4>
+                <div class="display-4 text-primary">
+                    {% for item in progress_data %}{% if forloop.last %}{{ item.completed }}{% endif %}{% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-4 border-0 text-center">
+                <h4 class="text-secondary small mb-3">ACTIVE WEEKS</h4>
+                <div class="display-4 text-yellow" style="color: var(--accent-yellow);">
+                    {{ weekly_stats|length }}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-4 border-0 text-center">
+                <h4 class="text-secondary small mb-3">AVERAGE SCORE</h4>
+                <div class="display-4 text-blue" style="color: var(--accent-blue);">
+                    {% widthratio overall_percentage 10 1 %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Habit Breakdown Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card p-4 border-0">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">MISSION PERFORMANCE BREAKDOWN</h4>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover border-secondary">
+                            <thead>
+                                <tr class="text-secondary small">
+                                    <th>MISSION</th>
+                                    <th>CURRENT STREAK</th>
+                                    <th>RECORD STREAK</th>
+                                    <th>SUCCESS RATE</th>
+                                    <th>FREQUENCY</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for habit in habits %}
+                                <tr>
+                                    <td class="py-3">
+                                        <div class="fw-bold">{{ habit.title|upper }}</div>
+                                        {% if habit.description %}
+                                        <small class="text-secondary">{{ habit.description|truncatechars:50 }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3">
+                                        <span class="streak-badge">{{ habit.get_current_streak }}</span>
+                                    </td>
+                                    <td class="py-3">
+                                        <span class="text-yellow" style="color: var(--accent-yellow);">{{ habit.get_longest_streak }}</span>
+                                    </td>
+                                    <td class="py-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="progress me-3" style="width: 100px; height: 4px;">
+                                                <div class="progress-bar" style="width: 75%"></div>
+                                            </div>
+                                            <small class="text-primary">75%</small>
+                                        </div>
+                                    </td>
+                                    <td class="py-3">
+                                        <small class="text-secondary">{{ habit.get_frequency_display|upper }}</small>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-5 text-secondary">
+                                        NO MISSION DATA AVAILABLE
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('dailyChart').getContext('2d');
+    
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [{% for item in progress_data %}'{{ item.date|date:"M d" }}',{% endfor %}],
+            datasets: [{
+                label: 'COMPLETION RATE',
+                data: [{% for item in progress_data %}{{ item.completed }},{% endfor %}],
+                borderColor: '#ff007f',
+                backgroundColor: 'rgba(255, 0, 127, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#ff007f',
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    },
+                    ticks: {
+                        color: '#666',
+                        font: {
+                            family: 'Bebas Neue'
+                        }
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: '#666',
+                        font: {
+                            family: 'Bebas Neue'
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

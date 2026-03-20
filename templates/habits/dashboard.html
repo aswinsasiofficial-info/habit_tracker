@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}DASHBOARD - HABIT TRACKER{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-5">
+    <div class="row">
+        <!-- Today's Habits Section -->
+        <div class="col-lg-12 mb-5">
+            <div class="d-flex justify-content-between align-items-end mb-4 border-bottom border-secondary pb-3">
+                <div>
+                    <h2 class="mb-0">TODAY'S MISSIONS</h2>
+                    <p class="text-secondary mb-0">{{ today|date:"l, F d, Y"|upper }}</p>
+                </div>
+                <div class="text-end">
+                    <span class="text-secondary d-block small mb-1">COMPLETION STATUS</span>
+                    <div class="progress" style="width: 200px; height: 4px;">
+                        <div class="progress-bar" role="progressbar" 
+                             style="width: {{ completion_percentage }}%"
+                             aria-valuenow="{{ completion_percentage }}" 
+                             aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                    </div>
+                    <span class="text-primary small mt-1 d-block">{{ completion_percentage|floatformat:0 }}% COMPLETE</span>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                {% for habit_item in habits_with_status %}
+                <div class="col-xl-4 col-md-6">
+                    <div class="card habit-card h-100 {% if habit_item.completed %}border-primary{% endif %}">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="flex-grow-1">
+                                    <h3 class="card-title mb-1 {% if habit_item.completed %}text-primary{% endif %}">
+                                        {{ habit_item.habit.title|upper }}
+                                    </h3>
+                                    {% if habit_item.habit.description %}
+                                    <p class="card-text text-secondary small">
+                                        {{ habit_item.habit.description|truncatechars:100 }}
+                                    </p>
+                                    {% endif %}
+                                </div>
+                                <div class="form-check custom-checkbox">
+                                    <input type="checkbox" 
+                                           class="form-check-input habit-checkbox" 
+                                           id="habit_{{ habit_item.habit.id }}"
+                                           data-habit-id="{{ habit_item.habit.id }}"
+                                           {% if habit_item.completed %}checked{% endif %}>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="d-flex align-items-center">
+                                    <span class="streak-badge me-2">
+                                        {{ habit_item.habit.get_current_streak }} DAY STREAK
+                                    </span>
+                                    <i class="bi bi-fire text-primary"></i>
+                                </div>
+                                <span class="text-secondary small">
+                                    {{ habit_item.habit.get_frequency_display|upper }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <h3 class="text-secondary">NO MISSIONS ACTIVE</h3>
+                    <p class="text-secondary mb-4">Start your journey today.</p>
+                    <a href="{% url 'habit_create' %}" class="btn btn-primary">CREATE NEW HABIT</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Secondary Stats & Actions -->
+        <div class="col-lg-12">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 bg-transparent">
+                        <div class="card-body p-0">
+                            <h4 class="mb-3">QUICK ACTIONS</h4>
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'habit_list' %}" class="btn btn-outline-primary text-start">MANAGE HABITS</a>
+                                <a href="{% url 'calendar' %}" class="btn btn-outline-primary text-start">VIEW CALENDAR</a>
+                                <a href="{% url 'progress' %}" class="btn btn-outline-primary text-start">SEE PROGRESS</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-8">
+                    <div class="card h-100 bg-transparent border-0">
+                        <div class="card-body p-0">
+                            <h4 class="mb-3">RECENT ACTIVITY</h4>
+                            <div class="row g-2">
+                                {% for log in recent_logs %}
+                                <div class="col-sm-6 col-md-4">
+                                    <div class="p-3 border border-secondary d-flex align-items-center">
+                                        <i class="bi bi-check-circle-fill text-primary me-3"></i>
+                                        <div>
+                                            <div class="small text-secondary">{{ log.date|date:"M d"|upper }}</div>
+                                            <div class="fw-bold">{{ log.habit.title|upper }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <div class="col-12">
+                                    <p class="text-secondary">NO RECENT ACTIVITY LOGGED</p>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const checkboxes = document.querySelectorAll('.habit-checkbox');
+    
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const habitId = this.dataset.habitId;
+            const card = this.closest('.habit-card');
+            
+            this.disabled = true;
+            
+            fetch(`/habits/${habitId}/toggle/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload(); // Simple reload to update progress and streaks
+                }
+            })
+            .finally(() => {
+                this.disabled = false;
+            });
+        });
+    });
+});
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+{% endblock %}

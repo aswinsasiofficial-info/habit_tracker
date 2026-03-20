@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}HABITS - HABIT TRACKER{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-5">
+    <div class="d-flex justify-content-between align-items-end mb-5 border-bottom border-secondary pb-3">
+        <div>
+            <h2 class="mb-0">HABIT INVENTORY</h2>
+            <p class="text-secondary mb-0">MANAGE YOUR ACTIVE MISSIONS AND OBJECTIVES</p>
+        </div>
+        <a href="{% url 'habit_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>CREATE NEW HABIT
+        </a>
+    </div>
+    
+    <div class="row g-4">
+        {% for habit in habits %}
+        <div class="col-xl-4 col-md-6">
+            <div class="card habit-card h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h3 class="card-title mb-1">{{ habit.title|upper }}</h3>
+                            <span class="text-secondary small">{{ habit.get_frequency_display|upper }}</span>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary border-0" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-three-dots-vertical text-white"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end rockstar-dropdown">
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'habit_edit' habit.pk %}">EDIT MISSION</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-danger" href="{% url 'habit_delete' habit.pk %}">ABANDON MISSION</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    {% if habit.description %}
+                    <p class="card-text text-secondary mb-4">{{ habit.description|truncatechars:120 }}</p>
+                    {% endif %}
+                    
+                    <div class="row g-0 border-top border-secondary pt-4 mt-auto">
+                        <div class="col-6">
+                            <div class="border-end border-secondary text-center">
+                                <h4 class="text-primary mb-0">{{ habit.get_current_streak }}</h4>
+                                <small class="text-secondary">CURRENT STREAK</small>
+                            </div>
+                        </div>
+                        <div class="col-6 text-center">
+                            <h4 class="text-yellow mb-0" style="color: var(--accent-yellow);">{{ habit.get_longest_streak }}</h4>
+                            <small class="text-secondary">RECORD STREAK</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-top border-secondary d-flex justify-content-between align-items-center">
+                        <small class="text-secondary">
+                            COMMENCED: {{ habit.start_date|date:"M d, Y"|upper }}
+                        </small>
+                        {% if not habit.is_active %}
+                        <span class="badge bg-secondary rounded-0">INACTIVE</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <h3 class="text-secondary">NO MISSIONS DEFINED</h3>
+            <p class="text-secondary mb-4">Your journey hasn't started yet.</p>
+            <a href="{% url 'habit_create' %}" class="btn btn-primary">CREATE NEW HABIT</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

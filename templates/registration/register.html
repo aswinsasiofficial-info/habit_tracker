@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}REGISTER - HABIT TRACKER{% endblock %}
+
+{% block content %}
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center py-5" style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;">
+    <div class="row justify-content-center w-100">
+        <div class="col-md-8 col-lg-6">
+            <div class="card p-4 border-0" style="background-color: rgba(10, 10, 10, 0.9); backdrop-filter: blur(20px);">
+                <div class="card-body p-4">
+                    <div class="text-center mb-5">
+                        <i class="bi bi-person-plus-fill" style="font-size: 4rem; color: var(--accent-pink);"></i>
+                        <h2 class="mt-4 mb-2">JOIN THE SQUAD</h2>
+                        <p class="text-secondary">START YOUR HABIT TRACKING MISSION</p>
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">FIRST NAME</label>
+                                <input type="text" name="first_name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">LAST NAME</label>
+                                <input type="text" name="last_name" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">USERNAME</label>
+                            <input type="text" name="username" class="form-control" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">EMAIL ADDRESS</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">PASSWORD</label>
+                                <input type="password" name="password1" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">CONFIRM PASSWORD</label>
+                                <input type="password" name="password2" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid mt-3">
+                            <button type="submit" class="btn btn-primary btn-lg">CREATE ACCOUNT</button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-5">
+                        <p class="text-secondary">ALREADY REGISTERED? 
+                            <a href="{% url 'login' %}" class="text-primary text-decoration-none ms-2">SIGN IN</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

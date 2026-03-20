@@ -1,0 +1,403 @@
+/* Rockstar Games / GTA VI Aesthetic for Habit Tracker */
+
+:root {
+    --bg-dark: #000000;
+    --bg-card: #0a0a0a;
+    --bg-hover: #151515;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --accent-pink: #ff007f;
+    --accent-blue: #00e5ff;
+    --accent-yellow: #ffff00;
+    --rockstar-font: 'Bebas Neue', cursive;
+    --body-font: 'Roboto', sans-serif;
+    --nav-height: 80px;
+    --transition-speed: 0.3s;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--body-font);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6, .brand-text, .nav-link, .btn {
+    font-family: var(--rockstar-font);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 { font-size: 5rem; line-height: 1; margin-bottom: 2rem; }
+h2 { font-size: 3rem; margin-bottom: 1.5rem; }
+
+/* Navbar */
+.navbar {
+    height: var(--nav-height);
+    background-color: rgba(0, 0, 0, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-speed);
+    padding: 0 2rem;
+}
+
+.navbar-brand .brand-text {
+    font-size: 1.8rem;
+    color: var(--text-primary);
+}
+
+.nav-link {
+    font-size: 1.1rem;
+    color: var(--text-secondary) !important;
+    padding: 0.5rem 1.5rem !important;
+    transition: color var(--transition-speed);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-primary) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), 
+                url('https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 4px solid var(--accent-pink);
+}
+
+.hero-title {
+    font-size: 8rem;
+    font-weight: 900;
+    text-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
+    margin: 0;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 1rem auto 3rem;
+    font-family: var(--body-font);
+    text-transform: none;
+    letter-spacing: 1px;
+}
+
+/* Cards */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+    transition: all var(--transition-speed);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--accent-pink);
+    transition: width var(--transition-speed);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background-color: var(--bg-hover);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.card:hover::after {
+    width: 100%;
+}
+
+.card-title {
+    font-family: var(--rockstar-font);
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 0;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: all var(--transition-speed);
+    position: relative;
+    z-index: 1;
+}
+
+.btn-primary {
+    background-color: var(--accent-pink);
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #d10068;
+    transform: scale(1.05);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--accent-pink);
+    color: var(--accent-pink);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--accent-pink);
+    color: white;
+}
+
+/* Stats */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: 3rem;
+}
+
+.stat-number {
+    display: block;
+    font-size: 4rem;
+    font-family: var(--rockstar-font);
+    color: var(--accent-blue);
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border: 2px solid var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-pink);
+}
+
+/* Main Content Padding */
+.main-content {
+    padding-top: calc(var(--nav-height) + 2rem);
+    min-height: calc(100vh - 200px);
+}
+
+.main-dashboard {
+    padding: 0;
+}
+
+/* Footer */
+.rockstar-footer {
+    background-color: var(--bg-dark);
+    padding: 4rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 4rem;
+}
+
+.footer-brand span {
+    font-family: var(--rockstar-font);
+    font-size: 2rem;
+}
+
+.footer-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--rockstar-font);
+    margin-right: 2rem;
+    transition: color var(--transition-speed);
+}
+
+.footer-link:hover {
+    color: var(--accent-pink);
+}
+
+.footer-bottom {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #444;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content {
+    animation: slideUp 1s ease-out;
+}
+
+/* Progress Bars */
+.progress {
+    background-color: #222;
+    border-radius: 0;
+    height: 10px;
+}
+
+.progress-bar {
+    background-color: var(--accent-blue);
+}
+
+/* Habit List Customizations */
+.habit-card {
+    margin-bottom: 1.5rem;
+}
+
+.streak-badge {
+    background-color: var(--accent-yellow);
+    color: black;
+    padding: 0.5rem 1rem;
+    font-family: var(--rockstar-font);
+    font-size: 1.2rem;
+}
+
+/* Form styling */
+.form-control, .form-select {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 0;
+    padding: 0.8rem 1rem;
+    transition: all var(--transition-speed);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #222;
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+    color: white;
+}
+
+.form-label {
+    font-family: var(--rockstar-font);
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.custom-checkbox .form-check-input {
+    width: 2rem;
+    height: 2rem;
+    background-color: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.custom-checkbox .form-check-input:checked {
+    background-color: var(--accent-pink);
+    border-color: var(--accent-pink);
+}
+
+.rockstar-dropdown {
+    background-color: var(--bg-card);
+    border: 1px solid #333;
+    border-radius: 0;
+    padding: 0;
+}
+
+.rockstar-dropdown .dropdown-item {
+    color: var(--text-secondary);
+    font-family: var(--rockstar-font);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #222;
+    transition: all var(--transition-speed);
+}
+
+.rockstar-dropdown .dropdown-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--accent-pink);
+}
+
+/* Calendar styling */
+.calendar-container {
+    background-color: var(--bg-card);
+    border: 1px solid #333;
+}
+
+.calendar-header {
+    background-color: #151515;
+    padding: 1.5rem;
+    border-bottom: 1px solid #333;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background-color: #333;
+    gap: 1px;
+}
+
+.calendar-day-header {
+    background-color: #1a1a1a;
+    padding: 1rem;
+    text-align: center;
+    font-family: var(--rockstar-font);
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.calendar-day {
+    background-color: var(--bg-card);
+    min-height: 120px;
+    padding: 1rem;
+    transition: all var(--transition-speed);
+}
+
+.calendar-day:hover {
+    background-color: var(--bg-hover);
+}
+
+.calendar-day.today {
+    border: 2px solid var(--accent-pink);
+    position: relative;
+    z-index: 1;
+}
+
+.calendar-day.other-month {
+    background-color: #050505;
+    color: #444;
+}
+
+.calendar-day-number {
+    font-family: var(--rockstar-font);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.habit-indicator {
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-pink);
+    display: inline-block;
+    margin-right: 4px;
+}
+
+.habit-indicator.partial {
+    background-color: var(--accent-blue);
+}
+

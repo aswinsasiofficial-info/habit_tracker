@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}CALENDAR - HABIT TRACKER{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-5">
+    <div class="row">
+        <!-- Sidebar Controls -->
+        <div class="col-lg-3">
+            <div class="card mb-4 border-0">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">FILTERS</h4>
+                    <div class="mb-4">
+                        <label class="form-label">SELECT MISSION</label>
+                        <select class="form-select" id="habitSelector">
+                            <option value="">ALL MISSIONS</option>
+                            {% for habit in habits %}
+                            <option value="{{ habit.id }}" {% if selected_habit and selected_habit.id == habit.id %}selected{% endif %}>
+                                {{ habit.title|upper }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="small text-secondary mb-2">LEGEND</div>
+                    <div class="d-flex align-items-center mb-2">
+                        <div class="habit-indicator me-2"></div>
+                        <span class="small">MISSION ACCOMPLISHED</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="habit-indicator partial me-2"></div>
+                        <span class="small">PARTIAL SUCCESS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">CHRONOLOGY</h4>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" id="todayBtn">CURRENT PERIOD</button>
+                        <button class="btn btn-outline-secondary" id="prevMonthBtn">PREVIOUS PERIOD</button>
+                        <button class="btn btn-outline-secondary" id="nextMonthBtn">NEXT PERIOD</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calendar Main -->
+        <div class="col-lg-9">
+            <div class="calendar-container">
+                <div class="calendar-header d-flex justify-content-between align-items-center">
+                    <h2 class="mb-0">{{ month_name|upper }} {{ year }}</h2>
+                </div>
+                
+                <div class="calendar-grid">
+                    <div class="calendar-day-header">SUN</div>
+                    <div class="calendar-day-header">MON</div>
+                    <div class="calendar-day-header">TUE</div>
+                    <div class="calendar-day-header">WED</div>
+                    <div class="calendar-day-header">THU</div>
+                    <div class="calendar-day-header">FRI</div>
+                    <div class="calendar-day-header">SAT</div>
+                    
+                    {% for week in month_days %}
+                        {% for day in week %}
+                            {% if day == 0 %}
+                                <div class="calendar-day other-month"></div>
+                            {% else %}
+                                <div class="calendar-day {% if today.year == year and today.month == month and today.day == day %}today{% endif %}">
+                                    <div class="calendar-day-number">{{ day }}</div>
+                                    <div class="habit-indicators">
+                                        {% if selected_habit %}
+                                            {% for date, completed in completion_data.items %}
+                                                {% if date|date:"Y-m-d" == year|add:"-"|add:month|stringformat:"02d"|add:"-"|add:day|stringformat:"02d" %}
+                                                <div class="habit-indicator" title="Completed"></div>
+                                                {% endif %}
+                                            {% endfor %}
+                                        {% else %}
+                                            {% for date, completed in completion_data.items %}
+                                                {% if date|date:"Y-m-d" == year|add:"-"|add:month|stringformat:"02d"|add:"-"|add:day|stringformat:"02d" %}
+                                                    {% if completed|length == habits|length %}
+                                                        <div class="habit-indicator" title="All habits completed"></div>
+                                                    {% else %}
+                                                        <div class="habit-indicator partial" title="{{ completed|length }} of {{ habits|length }} habits completed"></div>
+                                                    {% endif %}
+                                                {% endif %}
+                                            {% endfor %}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
